@@ -23,6 +23,75 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Performance optimizations for smooth animations */
+* {
+  box-sizing: border-box;
+}
+
+.group:hover .group-hover\:scale-105 {
+  transform: scale3d(1.05, 1.05, 1.05);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.group:hover .group-hover\:scale-110 {
+  transform: scale3d(1.1, 1.1, 1.1);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.group:hover .group-hover\:scale-\[1\.02\] {
+  transform: scale3d(1.02, 1.02, 1.02);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.group:hover .group-hover\:scale-\[1\.03\] {
+  transform: scale3d(1.03, 1.03, 1.03);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Optimize transitions for better performance */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Prevent layout shifts during animations */
+.group {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.group:hover {
+  will-change: auto;
+}
+
+/* Optimize for better scrolling performance */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
 
 .material-symbols-outlined {
